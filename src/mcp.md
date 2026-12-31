@@ -81,7 +81,20 @@ ShopSynch MCP tools are exposed by capability area. Exact tool availability may 
 | Categories | Store categories and product classification |
 | Promotions and Ads | Promotion and campaign context |
 | Reviews | Store and product review context |
+| Bookings | Read bookings, free times and booking metrics. Create, confirm, decline, reschedule, and cancel bookings |
 | Store Operations | Store profile, warehouses, delivery zones, and operating context |
+
+### Booking Tools
+
+Five tools change bookings:
+
+- `create_booking` books a customer into a free time for a bookable service. The booking is made at the service's own price and length. The tool has no price argument and no payment argument. It never takes payment, never marks a booking as paid, and never makes a payment link. The merchant settles payment in the dashboard.
+- `confirm_booking` confirms a pending booking. It fails for a booking that is not pending.
+- `decline_booking` declines a pending booking and frees the time. It fails for a booking that is not pending.
+- `reschedule_booking` moves a pending or confirmed booking to a free time. If the new time is not free, nothing changes.
+- `cancel_booking` cancels a held, pending, or confirmed booking and frees the time. It does not refund money. ShopSynch flags paid money for the merchant to refund.
+
+Before you create or reschedule a booking, read the free times with `get_booking_availability`. If someone takes the time first, the call fails. Read the free times again and pick another.
 
 ## Safety Rules
 
@@ -92,6 +105,10 @@ When using ShopSynch with an AI assistant:
 - Only connect clients you trust.
 - Revoke access from your ShopSynch account settings when a client is no longer needed.
 - Treat store, customer, order, and payment data as confidential.
+- Treat an API key like the store owner's login. See the warning below.
+
+> [!WARNING]
+> An API key runs every MCP tool as the store owner. ShopSynch cannot tell which team member the agent works for. A team member with only limited access, for example access to their own bookings only, is held to that limit when they connect with OAuth. The limit does not apply to an API key. An agent that has your API key can create, confirm, decline, reschedule, and cancel any booking in the store, and use every other tool the owner can use. Give an API key only to an agent you would trust with the whole store. If a team member needs an agent, ask them to connect with OAuth instead.
 
 ## Quickstart
 
