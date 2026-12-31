@@ -223,6 +223,9 @@ A scope defines what your app can do with the merchant's store. Request only the
 | `settings:write` | Manage store settings, domain whitelist, and API keys. |
 
 > [!NOTE]
+> Full store access with `mcp:store` includes bookings. An app with this scope can create, confirm, decline, reschedule, and cancel bookings. ShopSynch has no separate bookings scope.
+
+> [!NOTE]
 > A scope sets the upper limit of what your app can do. Your app can never do more than the merchant's own account already allows, even with a broad scope.
 
 ## Errors
